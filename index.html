@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mergedom — Unlock Celebration Mockup</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #3a4f6e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+    min-height: 100vh;
+    color: #fff;
+  }
+
+  h1.page-title { font-size: 26px; font-weight: 900; color: #ffd740; text-shadow: 0 2px 4px rgba(0,0,0,0.3); margin-bottom: 4px; }
+  .page-subtitle { font-size: 13px; color: #a0b8d8; margin-bottom: 32px; }
+
+  .screens { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; align-items: flex-start; }
+  .screen-wrapper { display: flex; flex-direction: column; align-items: center; }
+  .screen-label { font-size: 13px; font-weight: 800; color: #c8daf0; margin-bottom: 14px; text-align: center; text-transform: uppercase; letter-spacing: 2px; }
+
+  /* ══ PHONE ══ */
+  .phone {
+    width: 375px; height: 720px;
+    background: linear-gradient(180deg, #2196f3, #1565c0 50%, #0d47a1);
+    border-radius: 36px; border: 3px solid #4a3520;
+    overflow: hidden; display: flex; flex-direction: column; position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+
+  /* ══ DIMMED BG ══ */
+  .dimmed-bg {
+    flex: 1; position: relative; overflow: hidden;
+    background: rgba(0,0,0,0.7);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ══ CELEBRATION OVERLAY ══ */
+  .celebration {
+    position: relative; z-index: 10;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 20px;
+  }
+
+  /* ══ CONFETTI ══ */
+  .confetti-container {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 5;
+  }
+  .confetti {
+    position: absolute; width: 10px; height: 10px; border-radius: 2px;
+    animation: confettiFall linear infinite;
+    opacity: 0.9;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(750px) rotate(720deg); opacity: 0.3; }
+  }
+
+  /* ══ GLOW RING ══ */
+  .glow-ring {
+    width: 160px; height: 160px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    margin-bottom: 20px;
+  }
+  .glow-ring.common {
+    background: radial-gradient(circle, rgba(102,187,106,0.15) 0%, transparent 70%);
+    box-shadow: 0 0 40px rgba(102,187,106,0.4), 0 0 80px rgba(102,187,106,0.2);
+  }
+  .glow-ring.rare {
+    background: radial-gradient(circle, rgba(66,165,245,0.15) 0%, transparent 70%);
+    box-shadow: 0 0 40px rgba(66,165,245,0.4), 0 0 80px rgba(66,165,245,0.2);
+  }
+  .glow-ring.epic {
+    background: radial-gradient(circle, rgba(171,71,188,0.15) 0%, transparent 70%);
+    box-shadow: 0 0 40px rgba(171,71,188,0.4), 0 0 80px rgba(171,71,188,0.2);
+  }
+
+  .glow-ring::before {
+    content: ''; position: absolute; inset: -4px; border-radius: 50%;
+    border: 3px solid transparent;
+    animation: glowPulse 2s ease-in-out infinite;
+  }
+  .glow-ring.common::before { border-color: rgba(102,187,106,0.5); }
+  .glow-ring.rare::before { border-color: rgba(66,165,245,0.5); }
+  .glow-ring.epic::before { border-color: rgba(171,71,188,0.5); }
+
+  @keyframes glowPulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.08); opacity: 0.6; }
+  }
+
+  /* Sparkle particles around ring */
+  .sparkle {
+    position: absolute; width: 6px; height: 6px; border-radius: 50%;
+    background: #fff;
+    animation: sparkleFloat 2s ease-in-out infinite;
+  }
+  @keyframes sparkleFloat {
+    0%,100% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1); opacity: 1; }
+  }
+
+  .celebration-avatar {
+    width: 130px; height: 130px; border-radius: 50%; object-fit: cover;
+    animation: avatarReveal 0.8s ease-out;
+  }
+  .celebration-avatar.common-border { border: 4px solid #66bb6a; }
+  .celebration-avatar.rare-border { border: 4px solid #42a5f5; }
+  .celebration-avatar.epic-border { border: 4px solid #ab47bc; }
+
+  @keyframes avatarReveal {
+    0% { transform: scale(0) rotateY(180deg); opacity: 0; }
+    60% { transform: scale(1.1) rotateY(0deg); opacity: 1; }
+    100% { transform: scale(1) rotateY(0deg); opacity: 1; }
+  }
+
+  /* ══ TEXT ══ */
+  .celebration-banner {
+    font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px;
+    padding: 6px 20px; border-radius: 16px; margin-bottom: 12px;
+    animation: bannerPop 0.5s ease-out 0.4s both;
+  }
+  .celebration-banner.common { background: linear-gradient(135deg, #66bb6a, #388e3c); color: #fff; }
+  .celebration-banner.rare { background: linear-gradient(135deg, #42a5f5, #1565c0); color: #fff; }
+  .celebration-banner.epic { background: linear-gradient(135deg, #ab47bc, #7b1fa2); color: #fff; }
+
+  @keyframes bannerPop {
+    0% { transform: scale(0); opacity: 0; }
+    70% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .celebration-name {
+    font-size: 26px; font-weight: 900; color: #fff;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.4);
+    margin-bottom: 4px;
+    animation: textSlideUp 0.6s ease-out 0.5s both;
+  }
+
+  .celebration-quote {
+    font-size: 13px; font-style: italic; color: #bbdefb;
+    text-align: center; max-width: 260px; line-height: 1.4;
+    margin-bottom: 16px;
+    animation: textSlideUp 0.6s ease-out 0.7s both;
+  }
+
+  @keyframes textSlideUp {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  /* ══ REWARD COLLECTED ══ */
+  .reward-collected {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(0,0,0,0.3); border: 1.5px solid rgba(255,255,255,0.1);
+    padding: 8px 18px; border-radius: 14px;
+    margin-bottom: 16px;
+    animation: textSlideUp 0.6s ease-out 0.9s both;
+  }
+  .reward-collected-icon { font-size: 20px; }
+  .reward-collected-text { font-size: 13px; font-weight: 800; color: #fff; }
+  .reward-collected-label { font-size: 10px; font-weight: 700; color: #90caf9; }
+
+  /* ══ CTA BUTTON ══ */
+  .cta-btn {
+    background: linear-gradient(180deg, #66bb6a, #2e7d32); color: #fff;
+    border: 2.5px solid #1b5e20; padding: 12px 32px; border-radius: 20px;
+    font-size: 14px; font-weight: 900; font-family: inherit; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.25);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    animation: textSlideUp 0.6s ease-out 1.1s both;
+    transition: transform 0.15s;
+  }
+  .cta-btn:hover { transform: scale(1.05); }
+
+  /* ══ SEASONAL THEMED BG ══ */
+  .seasonal-bg {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
+  }
+  .seasonal-particle {
+    position: absolute; font-size: 20px; opacity: 0.6;
+    animation: seasonalDrift linear infinite;
+  }
+  @keyframes seasonalDrift {
+    0% { transform: translateY(-30px) rotate(0deg); opacity: 0.7; }
+    100% { transform: translateY(750px) rotate(360deg); opacity: 0.2; }
+  }
+
+  /* Step labels */
+  .step-indicators {
+    display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; justify-content: center;
+  }
+  .step-dot {
+    font-size: 9px; font-weight: 800; color: #fff; background: rgba(255,255,255,0.12);
+    padding: 3px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);
+  }
+  .step-dot.active { background: rgba(255,255,255,0.25); border-color: rgba(255,255,255,0.2); }
+
+  .hint { font-size: 11px; color: #7a9cc0; text-align: center; margin-top: 10px; font-style: italic; }
+</style>
+</head>
+<body>
+
+<h1 class="page-title">Unlock Celebration</h1>
+<p class="page-subtitle">Animation sequence when a neighbor is unlocked</p>
+
+<div class="screens">
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SCREEN 1: COMMON UNLOCK               -->
+<!-- ═══════════════════════════════════════ -->
+<div class="screen-wrapper">
+  <p class="screen-label">Common Unlock — Marta</p>
+  <div class="phone">
+    <div class="dimmed-bg">
+      <!-- Confetti -->
+      <div class="confetti-container" id="confetti-common"></div>
+
+      <div class="celebration">
+        <div class="celebration-banner common">Neighbor Unlocked!</div>
+
+        <div class="glow-ring common">
+          <img class="celebration-avatar common-border" src="https://i.pravatar.cc/150?img=32" alt="Marta">
+          <!-- Sparkles -->
+          <div class="sparkle" style="top:10px;left:20px;animation-delay:0s;background:#66bb6a;"></div>
+          <div class="sparkle" style="top:5px;right:25px;animation-delay:0.4s;background:#a5d6a7;"></div>
+          <div class="sparkle" style="bottom:15px;left:10px;animation-delay:0.8s;background:#81c784;"></div>
+          <div class="sparkle" style="bottom:5px;right:15px;animation-delay:1.2s;background:#66bb6a;"></div>
+          <div class="sparkle" style="top:40px;left:-5px;animation-delay:0.6s;background:#c8e6c9;"></div>
+          <div class="sparkle" style="top:35px;right:-5px;animation-delay:1s;background:#a5d6a7;"></div>
+        </div>
+
+        <div class="celebration-name">Marta the Baker</div>
+        <div class="celebration-quote">"The secret ingredient is always love... and butter."</div>
+
+        <div class="reward-collected">
+          <span class="reward-collected-icon">🪙</span>
+          <div>
+            <div class="reward-collected-text">+3 Gold collected!</div>
+            <div class="reward-collected-label">First daily reward</div>
+          </div>
+        </div>
+
+        <button class="cta-btn" onclick="this.textContent='Opening...'">View in Neighbourhood</button>
+      </div>
+    </div>
+  </div>
+  <div class="step-indicators">
+    <span class="step-dot active">1. Glow</span>
+    <span class="step-dot active">2. Flip</span>
+    <span class="step-dot active">3. Confetti</span>
+    <span class="step-dot active">4. Reward</span>
+    <span class="step-dot active">5. CTA</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SCREEN 2: RARE UNLOCK                 -->
+<!-- ═══════════════════════════════════════ -->
+<div class="screen-wrapper">
+  <p class="screen-label">Rare Unlock — Prof. Otto</p>
+  <div class="phone">
+    <div class="dimmed-bg">
+      <div class="confetti-container" id="confetti-rare"></div>
+
+      <div class="celebration">
+        <div class="celebration-banner rare">Neighbor Unlocked!</div>
+
+        <div class="glow-ring rare">
+          <img class="celebration-avatar rare-border" src="https://i.pravatar.cc/150?img=59" alt="Prof. Otto">
+          <div class="sparkle" style="top:8px;left:15px;animation-delay:0s;background:#42a5f5;"></div>
+          <div class="sparkle" style="top:3px;right:20px;animation-delay:0.3s;background:#90caf9;"></div>
+          <div class="sparkle" style="bottom:12px;left:8px;animation-delay:0.7s;background:#64b5f6;"></div>
+          <div class="sparkle" style="bottom:3px;right:12px;animation-delay:1.1s;background:#42a5f5;"></div>
+          <div class="sparkle" style="top:45px;left:-8px;animation-delay:0.5s;background:#bbdefb;"></div>
+          <div class="sparkle" style="top:40px;right:-8px;animation-delay:0.9s;background:#90caf9;"></div>
+        </div>
+
+        <div class="celebration-name">Professor Otto</div>
+        <div class="celebration-quote">"Science is just organized curiosity!"</div>
+
+        <div class="reward-collected">
+          <span class="reward-collected-icon">⚡</span>
+          <div>
+            <div class="reward-collected-text">+4 Max Energy — Active!</div>
+            <div class="reward-collected-label">Permanent boost unlocked</div>
+          </div>
+        </div>
+
+        <button class="cta-btn" onclick="this.textContent='Opening...'">View in Neighbourhood</button>
+      </div>
+    </div>
+  </div>
+  <div class="step-indicators">
+    <span class="step-dot active">1. Glow</span>
+    <span class="step-dot active">2. Flip</span>
+    <span class="step-dot active">3. Confetti</span>
+    <span class="step-dot active">4. Boost</span>
+    <span class="step-dot active">5. CTA</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SCREEN 3: EPIC UNLOCK (SEASONAL)      -->
+<!-- ═══════════════════════════════════════ -->
+<div class="screen-wrapper">
+  <p class="screen-label">Epic Seasonal Unlock — Flora</p>
+  <div class="phone">
+    <div class="dimmed-bg">
+      <!-- Seasonal themed background -->
+      <div class="seasonal-bg" id="seasonal-bg"></div>
+
+      <div class="confetti-container" id="confetti-epic"></div>
+
+      <div class="celebration">
+        <div class="celebration-banner epic">Neighbor Unlocked!</div>
+
+        <div class="glow-ring epic">
+          <img class="celebration-avatar epic-border" src="https://i.pravatar.cc/150?img=29" alt="Flora">
+          <div class="sparkle" style="top:6px;left:12px;animation-delay:0s;background:#ab47bc;"></div>
+          <div class="sparkle" style="top:0px;right:18px;animation-delay:0.25s;background:#ce93d8;"></div>
+          <div class="sparkle" style="bottom:10px;left:5px;animation-delay:0.6s;background:#ba68c8;"></div>
+          <div class="sparkle" style="bottom:0px;right:10px;animation-delay:0.95s;background:#ab47bc;"></div>
+          <div class="sparkle" style="top:50px;left:-10px;animation-delay:0.4s;background:#e1bee7;"></div>
+          <div class="sparkle" style="top:42px;right:-10px;animation-delay:0.8s;background:#ce93d8;"></div>
+          <div class="sparkle" style="bottom:40px;left:-6px;animation-delay:1.3s;background:#e1bee7;"></div>
+          <div class="sparkle" style="bottom:35px;right:-6px;animation-delay:1.5s;background:#ab47bc;"></div>
+        </div>
+
+        <div class="celebration-name">Flora the Spring Queen</div>
+        <div class="celebration-quote">"Spring blooms for those who tend the garden."</div>
+
+        <div class="reward-collected">
+          <span class="reward-collected-icon">⏱️</span>
+          <div>
+            <div class="reward-collected-text">+8% Regen Rate — Active!</div>
+            <div class="reward-collected-label">Permanent boost unlocked</div>
+          </div>
+        </div>
+
+        <button class="cta-btn" onclick="this.textContent='Opening...'">View in Neighbourhood</button>
+      </div>
+    </div>
+  </div>
+  <div class="step-indicators">
+    <span class="step-dot active">1. Glow</span>
+    <span class="step-dot active">2. Flip</span>
+    <span class="step-dot active">3. Confetti</span>
+    <span class="step-dot active">4. Boost</span>
+    <span class="step-dot active">5. CTA</span>
+  </div>
+  <p class="hint">Seasonal: cherry blossom particles + purple theme</p>
+</div>
+
+</div>
+
+<script>
+// Generate confetti particles
+function createConfetti(containerId, colors) {
+  const container = document.getElementById(containerId);
+  for (let i = 0; i < 50; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const left = Math.random() * 100;
+    const delay = Math.random() * 3;
+    const duration = 2 + Math.random() * 3;
+    const size = 6 + Math.random() * 8;
+    const shapes = ['50%', '2px', '0'];
+    const shape = shapes[Math.floor(Math.random() * shapes.length)];
+    el.style.cssText = `
+      left: ${left}%;
+      background: ${color};
+      animation-delay: ${delay}s;
+      animation-duration: ${duration}s;
+      width: ${size}px;
+      height: ${size * (0.5 + Math.random() * 0.8)}px;
+      border-radius: ${shape};
+    `;
+    container.appendChild(el);
+  }
+}
+
+createConfetti('confetti-common', ['#66bb6a','#a5d6a7','#ffd54f','#fff176','#81c784','#fff','#ffab40']);
+createConfetti('confetti-rare', ['#42a5f5','#90caf9','#ffd54f','#fff176','#64b5f6','#fff','#bbdefb']);
+createConfetti('confetti-epic', ['#ab47bc','#ce93d8','#ffd54f','#fff176','#ba68c8','#fff','#e1bee7','#ff80ab']);
+
+// Seasonal particles (cherry blossoms for Spring)
+const seasonalBg = document.getElementById('seasonal-bg');
+const petals = ['🌸','🌺','🌷','✿','❀','🏵️'];
+for (let i = 0; i < 20; i++) {
+  const el = document.createElement('div');
+  el.className = 'seasonal-particle';
+  el.textContent = petals[Math.floor(Math.random() * petals.length)];
+  const left = Math.random() * 100;
+  const delay = Math.random() * 6;
+  const duration = 4 + Math.random() * 5;
+  const size = 14 + Math.random() * 14;
+  el.style.cssText = `
+    left: ${left}%;
+    animation-delay: ${delay}s;
+    animation-duration: ${duration}s;
+    font-size: ${size}px;
+    opacity: ${0.3 + Math.random() * 0.4};
+  `;
+  seasonalBg.appendChild(el);
+}
+</script>
+</body>
+</html>
